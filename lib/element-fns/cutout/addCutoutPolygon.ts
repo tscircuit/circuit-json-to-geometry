@@ -74,6 +74,12 @@ export const addCutoutPolygon = (
     }
 
     if (!polygonCutout.points || polygonCutout.points.length < 3) return
-    target.push(polygonFromPoints(polygonCutout.points, origin))
+    const poly = polygonFromPoints(polygonCutout.points, origin)
+    for (const face of poly.faces) {
+      if (face.orientation() === Flatten.ORIENTATION.CW) {
+        face.reverse()
+      }
+    }
+    target.push(poly)
   }
 }
